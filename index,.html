@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>МКО «Транш» — микрозаймы онлайн</title>
+  <meta name="description" content="МКО «Транш»: займы до 100 000 ₽ за 10 минут. Онлайн, без визита в офис и справок. Первый заем под 0%. Доступны займы под залог ПТС, авто и недвижимости." />
+
+  <!-- Google Fonts: Roboto -->
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <style>
+    :root {
+      --primary: #0056b3;  /* синий */
+      --accent:  #28a745;  /* зеленый */
+      --text:    #111827;  /* почти черный */
+      --muted:   #6b7280;  /* серый */
+      --bg:      #ffffff;  /* фон */
+      --light:   #f5f7fb;  /* светлый фон секций */
+      --border:  #e5e7eb;  /* границы */
+      --danger:  #dc2626;
+      --radius:  16px;
+      --shadow-sm: 0 4px 16px rgba(0,0,0,.06);
+      --shadow:    0 14px 40px rgba(0,0,0,.08);
+      --grad: linear-gradient(135deg, var(--primary) 0%, #0a79ff 50%, #4da3ff 100%);
+      --grad-accent: linear-gradient(135deg, var(--accent) 0%, #4ed46b 100%);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Roboto', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; margin: 0; color: var(--text); background: var(--bg); line-height: 1.6; }
+
+    a { color: var(--primary); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .container { width: min(1200px, 92%); margin-inline: auto; }
+
+    /* Header */
+    .site-header { position: sticky; top: 0; z-index: 50; backdrop-filter: saturate(180%) blur(8px); background: rgba(255,255,255,.8); border-bottom: 1px solid var(--border); transition: box-shadow .2s ease, background .2s ease; }
+    .site-header.scrolled { background: rgba(255,255,255,.95); box-shadow: var(--shadow-sm); }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 0; }
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .logo { font-weight: 800; letter-spacing: .2px; font-size: 1.3rem; color: var(--primary); }
+    .tagline { font-size: .9rem; color: var(--muted); }
+
+    nav ul { display: flex; gap: 22px; list-style: none; margin: 0; padding: 0; align-items: center; }
+    nav a { color: var(--text); font-weight: 600; padding: 10px 12px; border-radius: 12px; transition: background .2s ease, color .2s ease; }
+    nav a:hover { background: var(--light); color: var(--primary); }
+
+    /* Mobile nav */
+    .burger { display: none; background: transparent; border: 0; font-size: 1.4rem; padding: 8px; }
+    @media (max-width: 860px) {
+      nav { position: fixed; inset: 64px 0 auto 0; background: #fff; border-bottom: 1px solid var(--border); transform: translateY(-120%); transition: transform .25s ease; }
+      nav.open { transform: translateY(0); }
+      nav ul { flex-direction: column; gap: 4px; padding: 12px; }
+      .burger { display: grid; place-items: center; }
+    }
+
+    /* Buttons */
+    .btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 18px; border-radius: var(--radius); border: 0; cursor: pointer; font-weight: 700; letter-spacing: .2px; transition: transform .06s ease, filter .2s ease, box-shadow .2s ease; box-shadow: var(--shadow-sm); }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary { background: var(--grad); color: #fff; }
+    .btn-primary:hover { filter: brightness(1.05); box-shadow: var(--shadow); }
+    .btn-accent { background: var(--grad-accent); color: #fff; }
+    .btn-accent:hover { filter: brightness(1.05); box-shadow: var(--shadow); }
+    .btn-ghost { background: transparent; color: var(--primary); border: 1px solid var(--border); }
+    .btn-ghost:hover { background: var(--light); }
+    .btn-disabled { opacity: .6; pointer-events: none; }
+
+    section { scroll-margin-top: 90px; }
+
+    /* Hero */
+    .hero { position: relative; isolation: isolate; color: #fff; background: var(--primary); }
+    .hero::before { content:''; position:absolute; inset:0; background: url('https://picsum.photos/1600/900?blur=3&random=18') center/cover no-repeat; opacity: .35; }
+    .hero::after { content:''; position:absolute; inset:0; background: radial-gradient(1200px 400px at 10% 10%, rgba(255,255,255,.08), transparent 60%), radial-gradient(800px 300px at 90% 20%, rgba(0,0,0,.25), transparent 70%); pointer-events:none; }
+    .hero .container { position: relative; padding: clamp(52px, 8vw, 128px) 0; }
+    .hero h1 { margin: 0 0 16px; font-size: clamp(32px, 5.2vw, 56px); line-height: 1.06; }
+    .hero p { margin: 0 0 28px; font-size: clamp(16px, 2.2vw, 20px); color: #e6eefb; max-width: 800px; }
+    .cta-row { display: flex; gap: 12px; flex-wrap: wrap; }
+
+    /* Benefits */
+    .benefits { padding: 64px 0; background: #fff; }
+    .section-title { font-size: clamp(24px, 3.2vw, 36px); margin: 0 0 10px; }
+    .section-sub { margin: 0 0 24px; color: var(--muted); }
+    .center { text-align: center; }
+
+    .benefit-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+    .benefit { background: #fff; padding: 22px; border: 1px solid var(--border); border-radius: var(--radius); display: flex; align-items: flex-start; gap: 14px; box-shadow: var(--shadow-sm); transition: transform .15s ease, box-shadow .2s ease; }
+    .benefit:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+    .benefit i { font-size: 28px; color: var(--primary); }
+    .benefit h3 { margin: 0 0 6px; font-size: 1.05rem; }
+    .benefit p { margin: 0; color: var(--muted); font-size: .95rem; }
+
+    /* Terms with Tabs */
+    .terms { padding: 64px 0; background: var(--light); }
+    .tabs { border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-sm); background:#fff; }
+    .tablist { display: flex; background: var(--light); gap: 2px; }
+    .tablist button { flex: 1; padding: 14px; border: 0; background: transparent; cursor: pointer; font-weight: 700; color: var(--text); }
+    .tablist button[aria-selected="true"] { background: #fff; color: var(--primary); }
+    .tabpanel { padding: 20px; display: none; }
+    .tabpanel.active { display: block; }
+    .bullet { display: grid; grid-template-columns: 26px 1fr; gap: 10px; align-items: start; margin: 10px 0; }
+    .bullet i { color: var(--accent); margin-top: 2px; }
+
+    /* Calculator */
+    .calc { padding: 64px 0; background: #fff; }
+    .calc-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 24px; align-items: stretch; }
+    .card { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow-sm); }
+    .card.callout { background: linear-gradient(180deg, #ffffff 0%, #f9fbff 100%); border: 1px solid #dbeafe; }
+    .field { margin-bottom: 18px; }
+    .field label { display: flex; justify-content: space-between; font-weight: 700; margin-bottom: 8px; }
+    .range { width: 100%; }
+    input[type="range"] { width: 100%; accent-color: var(--primary); }
+    .result { display: grid; gap: 12px; font-size: 1.05rem; }
+    .result strong { font-size: 1.25rem; }
+    .muted { color: var(--muted); font-size: .95rem; }
+
+    /* How it works */
+    .how { padding: 64px 0; background: var(--light); }
+    .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+    .step { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow-sm); position: relative; transition: transform .15s ease, box-shadow .2s ease; }
+    .step:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+    .step .num { position: absolute; top: 12px; right: 12px; background: var(--primary); color: #fff; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; }
+    .step i { font-size: 26px; color: var(--primary); margin-bottom: 10px; }
+    .step h4 { margin: 6px 0 8px; }
+    .step p { margin: 0; color: var(--muted); }
+
+    /* Application Form */
+    .apply { padding: 64px 0; background: #fff; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .input { display: grid; gap: 6px; }
+    .input input, .input select, .input textarea { padding: 12px 14px; border: 1px solid #d1d5db; border-radius: 12px; font-size: 1rem; outline: none; transition: border-color .15s ease, box-shadow .15s ease; }
+    .input input:focus, .input select:focus, .input textarea:focus { border-color: var(--primary); box-shadow: 0 0 0 4px rgba(0,86,179,.08); }
+    .error { color: var(--danger); font-size: .9rem; display: none; }
+    .consent { display: flex; align-items: flex-start; gap: 10px; font-size: .95rem; color: var(--muted); }
+
+    /* Footer */
+    footer { background: #0b203a; color: #e5e7eb; padding: 40px 0; }
+    .footer-grid { display: grid; grid-template-columns: 1.2fr .8fr .8fr; gap: 24px; }
+    .footer-grid a { color: #c7d2fe; }
+    .legal { font-size: .9rem; color: #9ca3af; margin-top: 14px; }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .calc-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 960px) {
+      .benefit-grid { grid-template-columns: repeat(2, 1fr); }
+      .steps { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 640px) {
+      .benefit-grid { grid-template-columns: 1fr; }
+      .steps { grid-template-columns: 1fr; }
+      .form-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header" id="header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="logo">МКО «Транш»</div>
+        <div class="tagline">Деньги для важных дел мгновенно</div>
+      </div>
+      <nav aria-label="Основная навигация" id="mainNav">
+        <ul>
+          <li><a href="#home">Главная</a></li>
+          <li><a href="#terms">Условия</a></li>
+          <li><a href="#calculator">Калькулятор</a></li>
+          <li><a href="#about">О нас</a></li>
+          <li><a href="#contacts">Контакты</a></li>
+        </ul>
+      </nav>
+      <button class="btn btn-ghost btn-disabled" title="Скоро" aria-disabled="true"><i class="fa-regular fa-user"></i> Личный кабинет</button>
+      <button class="burger" id="burger" aria-label="Меню"><i class="fa-solid fa-bars"></i></button>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="home" role="region" aria-label="Главный баннер">
+    <div class="container">
+      <h1>Получите заем до 100 000 ₽ за 10 минут</h1>
+      <p>Онлайн, без визита в офис и справок. Первый заем под 0%. Доступны займы под залог ПТС, авто и недвижимости.</p>
+      <div class="cta-row">
+        <a href="#apply" class="btn btn-accent"><i class="fa-solid fa-bolt"></i> Оформить заявку</a>
+        <a href="#calculator" class="btn btn-primary"><i class="fa-solid fa-calculator"></i> Рассчитать платёж</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Benefits -->
+  <section class="benefits" id="benefits">
+    <div class="container">
+      <h2 class="section-title center">Почему это удобно</h2>
+      <p class="section-sub center">Простой и быстрый сервис для ваших финансовых задач</p>
+      <div class="benefit-grid">
+        <div class="benefit">
+          <i class="fa-solid fa-laptop"></i>
+          <div>
+            <h3>Решение онлайн</h3>
+            <p>Заполните короткую анкету на сайте — ответ в течение нескольких минут.</p>
+          </div>
+        </div>
+        <div class="benefit">
+          <i class="fa-solid fa-file-shield"></i>
+          <div>
+            <h3>Под залог</h3>
+            <p>Займы под залог ПТС, авто и недвижимости — индивидуальные условия.</p>
+          </div>
+        </div>
+        <div class="benefit">
+          <i class="fa-solid fa-credit-card"></i>
+          <div>
+            <h3>Перевод на карту</h3>
+            <p>Мгновенное зачисление на банковскую карту после одобрения.</p>
+          </div>
+        </div>
+        <div class="benefit">
+          <i class="fa-solid fa-clock"></i>
+          <div>
+            <h3>Круглосуточно</h3>
+            <p>Принимаем заявки 24/7 — в удобное для вас время.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Terms (Tabs) -->
+  <section class="terms" id="terms">
+    <div class="container">
+      <h2 class="section-title">Условия и требования</h2>
+      <p class="section-sub">Прозрачные правила без скрытых комиссий</p>
+      <div class="tabs" role="tablist" aria-label="Разделы условий">
+        <div class="tablist">
+          <button class="tab" role="tab" aria-selected="true" aria-controls="panel-1" id="tab-1">Тарифы</button>
+          <button class="tab" role="tab" aria-selected="false" aria-controls="panel-2" id="tab-2">Требования</button>
+          <button class="tab" role="tab" aria-selected="false" aria-controls="panel-3" id="tab-3">Документы</button>
+        </div>
+        <div id="panel-1" class="tabpanel active" role="tabpanel" aria-labelledby="tab-1">
+          <div class="bullet"><i class="fa-solid fa-check-circle"></i><div>Сумма: от <strong>5 000 ₽</strong> до <strong>100 000 ₽</strong></div></div>
+          <div class="bullet"><i class="fa-solid fa-check-circle"></i><div>Срок: от <strong>7</strong> до <strong>30</strong> дней</div></div>
+          <div class="bullet"><i class="fa-solid fa-check-circle"></i><div>Процентная ставка: <strong>0,8% в день</strong>. Первый заем — <strong>0%</strong></div></div>
+          <div class="bullet"><i class="fa-solid fa-check-circle"></i><div>Доступны займы под залог ПТС, авто и недвижимости — условия оговариваются индивидуально</div></div>
+        </div>
+        <div id="panel-2" class="tabpanel" role="tabpanel" aria-labelledby="tab-2">
+          <div class="bullet"><i class="fa-solid fa-user-check"></i><div>Гражданство РФ, возраст от 18 лет</div></div>
+          <div class="bullet"><i class="fa-solid fa-id-card"></i><div>Паспорт РФ и действующий номер телефона</div></div>
+          <div class="bullet"><i class="fa-solid fa-piggy-bank"></i><div>Банковская карта на ваше имя для перевода средств</div></div>
+          <div class="bullet"><i class="fa-solid fa-shield-halved"></i><div>Для залоговых займов — документы на имущество/ПТС (по необходимости)</div></div>
+        </div>
+        <div id="panel-3" class="tabpanel" role="tabpanel" aria-labelledby="tab-3">
+          <div class="bullet"><i class="fa-solid fa-file-pdf"></i><div><a href="#">Пользовательское соглашение</a> (PDF)</div></div>
+          <div class="bullet"><i class="fa-solid fa-file-shield"></i><div><a href="#">Политика конфиденциальности</a> (PDF)</div></div>
+          <div class="bullet"><i class="fa-solid fa-scale-balanced"></i><div><a href="#">Согласие на обработку персональных данных</a></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Calculator -->
+  <section class="calc" id="calculator">
+    <div class="container">
+      <h2 class="section-title">Калькулятор займа</h2>
+      <p class="section-sub">Подберите комфортные параметры и узнайте сумму к возврату</p>
+      <div class="calc-grid">
+        <div class="card callout">
+          <div class="field">
+            <label for="loanAmount">
+              <span>Сумма займа</span>
+              <span><strong id="amountValue">50 000 ₽</strong></span>
+            </label>
+            <input id="loanAmount" class="range" type="range" min="5000" max="100000" step="1000" value="50000" />
+          </div>
+          <div class="field">
+            <label for="loanDays">
+              <span>Срок займа</span>
+              <span><strong id="daysValue">20 дней</strong></span>
+            </label>
+            <input id="loanDays" class="range" type="range" min="7" max="30" step="1" value="20" />
+          </div>
+          <p class="muted">Расчёт носит информационный характер и не является публичной офертой.</p>
+        </div>
+        <div class="card result" aria-live="polite">
+          <div>
+            <div class="muted">Процентная ставка</div>
+            <strong>0,8% в день</strong>
+          </div>
+          <div>
+            <div class="muted">Сумма к возврату</div>
+            <strong id="returnSum">—</strong>
+          </div>
+          <div class="muted" id="interestInfo">—</div>
+          <button id="scrollToForm" class="btn btn-accent" type="button"><i class="fa-solid fa-money-bill-transfer"></i> Получить деньги</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="how" id="how">
+    <div class="container">
+      <h2 class="section-title center">Как это работает</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="num">1</div>
+          <i class="fa-solid fa-pen-to-square"></i>
+          <h4>Заявка</h4>
+          <p>Заполните короткую заявку на сайте — это займёт 2–3 минуты.</p>
+        </div>
+        <div class="step">
+          <div class="num">2</div>
+          <i class="fa-solid fa-circle-check"></i>
+          <h4>Решение</h4>
+          <p>Система автоматически примет решение и уведомит вас.</p>
+        </div>
+        <div class="step">
+          <div class="num">3</div>
+          <i class="fa-solid fa-file-signature"></i>
+          <h4>Подписание</h4>
+          <p>Подпишите договор онлайн — без визита в офис.</p>
+        </div>
+        <div class="step">
+          <div class="num">4</div>
+          <i class="fa-solid fa-wallet"></i>
+          <h4>Получение денег</h4>
+          <p>Мгновенный перевод средств на вашу банковскую карту.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Application Form -->
+  <section class="apply" id="apply">
+    <div class="container">
+      <h2 class="section-title">Оформите заявку прямо сейчас!</h2>
+      <form id="applicationForm" novalidate>
+        <div class="form-grid">
+          <div class="input">
+            <label for="fullName">ФИО</label>
+            <input id="fullName" name="fullName" type="text" placeholder="Иванов Иван Иванович" required />
+            <div class="error" id="nameError">Пожалуйста, укажите ФИО.</div>
+          </div>
+          <div class="input">
+            <label for="phone">Номер телефона</label>
+            <input id="phone" name="phone" type="tel" inputmode="tel" placeholder="+7 900 000-00-00" required />
+            <div class="error" id="phoneError">Введите корректный номер телефона (11 цифр).</div>
+          </div>
+          <div class="input">
+            <label for="formAmount">Сумма займа</label>
+            <input id="formAmount" name="formAmount" type="number" min="5000" max="100000" step="1000" required />
+            <div class="error" id="amountError">Укажите сумму от 5 000 до 100 000 ₽.</div>
+          </div>
+          <div class="input">
+            <label for="formDays">Срок (дни)</label>
+            <input id="formDays" name="formDays" type="number" min="7" max="30" step="1" required />
+            <div class="error" id="daysError">Укажите срок от 7 до 30 дней.</div>
+          </div>
+        </div>
+        <div class="consent" style="margin:16px 0 10px;">
+          <input id="consent" type="checkbox" required />
+          <label for="consent">Я даю <a href="#">согласие на обработку персональных данных</a> и подтверждаю достоверность указанной информации.</label>
+        </div>
+        <button class="btn btn-primary" type="submit"><i class="fa-solid fa-paper-plane"></i> Отправить заявку</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section class="terms" id="about">
+    <div class="container">
+      <h2 class="section-title">О компании</h2>
+      <p class="section-sub">Мы — современная микрокредитная организация, которая помогает закрыть финансовые вопросы быстро и прозрачно.</p>
+      <div class="tabs" role="region" aria-label="О компании">
+        <div class="tabpanel active" style="display:block;">
+          <div class="bullet"><i class="fa-solid fa-star"></i><div>Более 50 000 довольных клиентов по всей России</div></div>
+          <div class="bullet"><i class="fa-solid fa-lock"></i><div>Надёжная защита персональных данных и безопасные платежи</div></div>
+          <div class="bullet"><i class="fa-solid fa-hand-holding-dollar"></i><div>Портфель продуктов: беззалоговые и залоговые займы под гибкие условия</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contacts -->
+  <section class="terms" id="contacts">
+    <div class="container">
+      <h2 class="section-title">Контакты</h2>
+      <div class="card">
+        <div class="bullet"><i class="fa-solid fa-phone"></i><div>Телефон: <a href="tel:+78001234567">8 (800) 123-45-67</a></div></div>
+        <div class="bullet"><i class="fa-solid fa-envelope"></i><div>Email: <a href="mailto:info@mkotransh.ru">info@mkotransh.ru</a></div></div>
+        <div class="bullet"><i class="fa-solid fa-location-dot"></i><div>Адрес: 123456, г. Москва, ул. Примерная, д. 1</div></div>
+        <div class="bullet"><i class="fa-solid fa-clock"></i><div>График: круглосуточно (заявки онлайн 24/7)</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-grid">
+      <div>
+        <strong>ООО «МКО Транш»</strong>
+        <div>ОГРН 1234567890123</div>
+        <div>123456, г. Москва, ул. Примерная, д. 1</div>
+        <p class="legal">Предоставляя заём, мы не гарантируем, что он является для вас лучшим решением и выгодной сделкой. Ответственно подходите к выбору займа.</p>
+      </div>
+      <div>
+        <h4>Документы</h4>
+        <ul>
+          <li><a href="#">Пользовательское соглашение</a></li>
+          <li><a href="#">Политика конфиденциальности</a></li>
+          <li><a href="#">Согласие на обработку ПДн</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Связаться</h4>
+        <ul>
+          <li>Тел.: <a href="tel:+78001234567">8 (800) 123-45-67</a></li>
+          <li>Email: <a href="mailto:info@mkotransh.ru">info@mkotransh.ru</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Sticky header shadow on scroll
+    const header = document.getElementById('header');
+    window.addEventListener('scroll', () => {
+      header.classList.toggle('scrolled', window.scrollY > 4);
+    });
+
+    // Mobile nav toggle
+    const burger = document.getElementById('burger');
+    const nav = document.getElementById('mainNav');
+    burger.addEventListener('click', () => nav.classList.toggle('open'));
+
+    // Tabs (Terms)
+    const tabs = document.querySelectorAll('.tab');
+    const panels = document.querySelectorAll('.tabpanel');
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        tabs.forEach(t => t.setAttribute('aria-selected', 'false'));
+        panels.forEach(p => p.classList.remove('active'));
+        tab.setAttribute('aria-selected', 'true');
+        document.getElementById(tab.getAttribute('aria-controls')).classList.add('active');
+      });
+    });
+
+    // Calculator logic
+    const amountInput = document.getElementById('loanAmount');
+    const daysInput = document.getElementById('loanDays');
+    const amountValue = document.getElementById('amountValue');
+    const daysValue = document.getElementById('daysValue');
+    const returnSum = document.getElementById('returnSum');
+    const interestInfo = document.getElementById('interestInfo');
+    const rateDaily = 0.008; // 0.8% в день
+
+    function formatRUB(value) {
+      return new Intl.NumberFormat('ru-RU', { style: 'currency', currency: 'RUB', maximumFractionDigits: 0 }).format(value);
+    }
+
+    function recalc() {
+      const amount = Number(amountInput.value);
+      const days = Number(daysInput.value);
+      amountValue.textContent = formatRUB(amount);
+      daysValue.textContent = days + ' ' + declension(days, ['день', 'дня', 'дней']);
+      const interest = Math.round(amount * rateDaily * days);
+      const total = amount + interest;
+      returnSum.textContent = formatRUB(total);
+      interestInfo.textContent = `Проценты: ${formatRUB(interest)} (за ${days} ${declension(days, ['день', 'дня', 'дней'])})`;
+    }
+
+    function declension(n, forms) {
+      const mod10 = n % 10, mod100 = n % 100;
+      if (mod10 === 1 && mod100 !== 11) return forms[0];
+      if (mod10 >= 2 && mod10 <= 4 && (mod100 < 10 || mod100 >= 20)) return forms[1];
+      return forms[2];
+    }
+
+    amountInput?.addEventListener('input', recalc);
+    daysInput?.addEventListener('input', recalc);
+    if (amountInput && daysInput) recalc();
+
+    // Scroll to form from calculator and prefill values
+    const scrollBtn = document.getElementById('scrollToForm');
+    scrollBtn?.addEventListener('click', () => {
+      const formAmount = document.getElementById('formAmount');
+      const formDays = document.getElementById('formDays');
+      if (formAmount && formDays && amountInput && daysInput) {
+        formAmount.value = amountInput.value;
+        formDays.value = daysInput.value;
+      }
+      document.getElementById('apply')?.scrollIntoView({ behavior: 'smooth' });
+    });
+
+    // Form validation
+    const form = document.getElementById('applicationForm');
+    const nameInput = document.getElementById('fullName');
+    const phoneInput = document.getElementById('phone');
+
+    function show(el, cond) { if (el) el.style.display = cond ? 'block' : 'none'; }
+    function isValidPhone(v) {
+      const digits = String(v).replace(/[^0-9]/g, '');
+      return digits.length === 11 && (digits.startsWith('7') || digits.startsWith('8'));
+    }
+
+    form?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      let valid = true;
+
+      const formAmount = document.getElementById('formAmount');
+      const formDays = document.getElementById('formDays');
+
+      const nameOk = nameInput?.value.trim().length >= 2;
+      show(document.getElementById('nameError'), !nameOk);
+      if (!nameOk) valid = false;
+
+      const phoneOk = isValidPhone(phoneInput?.value);
+      show(document.getElementById('phoneError'), !phoneOk);
+      if (!phoneOk) valid = false;
+
+      const amountOk = formAmount?.value && +formAmount.value >= 5000 && +formAmount.value <= 100000;
+      show(document.getElementById('amountError'), !amountOk);
+      if (!amountOk) valid = false;
+
+      const daysOk = formDays?.value && +formDays.value >= 7 && +formDays.value <= 30;
+      show(document.getElementById('daysError'), !daysOk);
+      if (!daysOk) valid = false;
+
+      const consentOk = document.getElementById('consent').checked;
+      if (!consentOk) { alert('Для отправки заявки необходимо согласие на обработку персональных данных.'); valid = false; }
+
+      if (valid) {
+        const digits = phoneInput.value.replace(/[^0-9]/g, '');
+        alert(`Спасибо! Ваша заявка отправлена.
+
+Имя: ${nameInput.value}
+Телефон: +${digits}
+Сумма: ${new Intl.NumberFormat('ru-RU').format(+formAmount.value)} ₽
+Срок: ${formDays.value} ${declension(+formDays.value, ['день','дня','дней'])}`);
+        form.reset();
+      }
+    });
+  </script>
+</body>
+</html>
